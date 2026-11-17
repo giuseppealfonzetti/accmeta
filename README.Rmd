@@ -129,7 +129,7 @@ ib <- fit_meta_model(
 ```
 
 `update(ib, VCOV = TRUE)` adds the Jacobian to an existing fit, using the fit's `CONTROL`.
-`vcov()` is computed on the working coordinates of the IB, i.e the means, the log standard deviations and the Fisher-z partial correlations. However, `confint()` can map intervals on the natural and reporting scales
+`vcov()` is computed on the working coordinates of the IB. However, `confint()` can map intervals on the natural and reporting scales
 
 ```{r ib-ci}
 sqrt(diag(vcov(ib)))
@@ -155,4 +155,20 @@ confint(ib, SCALE = "reporting")
 ```{r}
 plot(ib, WHICH="path")
 plot(ib, WHICH="convergence")
+```
+
+## Summary ROC curve
+
+`sroc()` returns the conditional SROC curve with 95% regions for the mean (confidence), for a new study (prediction) and for the fitted random effects. 
+
+```{r sroc}
+s <- sroc(ib)
+s$MEAN
+head(s$REGIONS)
+```
+
+The `plot()` method is also available
+
+```{r sroc-plot, fig.width = 10, fig.height = 5}
+plot(ib, WHICH = "sroc")
 ```

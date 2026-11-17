@@ -1,8 +1,9 @@
 #' Diagnostic plots for IB fits
 #'
 #' @param x An `accmeta_ib` object.
-#' @param WHICH Character vector, any of `"convergence"`, `"contraction"` and
-#'   `"path"`. All by default.
+#' @param WHICH Character vector, any of `"convergence"`, `"contraction"`,
+#'   `"path"` and `"sroc"` (see [sroc()]). The first three by default.
+#' @param LEVEL Numeric in (0, 1), coverage of the `"sroc"` regions.
 #' @param ... Ignored.
 #'
 #' @return `x`, invisibly.
@@ -21,10 +22,15 @@
 plot.accmeta_ib <- function(
   x,
   WHICH = c("convergence", "contraction", "path"),
+  LEVEL = 0.95,
   ...
 ) {
   tinyplot::tinytheme("clean2")
-  WHICH <- match.arg(WHICH, several.ok = TRUE)
+  WHICH <- match.arg(
+    WHICH,
+    c("convergence", "contraction", "path", "sroc"),
+    several.ok = TRUE
+  )
   k <- seq_along(x$PROGRESS) - 1
   if ("convergence" %in% WHICH) {
     conv <- data.frame(
@@ -105,6 +111,9 @@ plot.accmeta_ib <- function(
       ylab = "Working coordinate",
       main = "Paths"
     )
+  }
+  if ("sroc" %in% WHICH) {
+    sroc_draw(x, LEVEL)
   }
   invisible(x)
 }

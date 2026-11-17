@@ -6,7 +6,7 @@ test_that("plot draws every panel and returns the fit", {
   f <- fit_ib(d, CONTROL = set_ib_control(H = 20), SEEDS = 1:20)
   grDevices::pdf(NULL)
   on.exit(grDevices::dev.off())
-  for (w in list("convergence", "contraction", "path", NULL)) {
+  for (w in list("convergence", "contraction", "path", "sroc", NULL)) {
     out <- withVisible(if (is.null(w)) plot(f) else plot(f, WHICH = w))
     expect_false(out$visible)
     expect_identical(out$value, f)

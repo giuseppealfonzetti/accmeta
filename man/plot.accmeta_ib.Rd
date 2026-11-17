@@ -4,13 +4,15 @@
 \alias{plot.accmeta_ib}
 \title{Diagnostic plots for IB fits}
 \usage{
-\method{plot}{accmeta_ib}(x, WHICH = c("convergence", "contraction", "path"), ...)
+\method{plot}{accmeta_ib}(x, WHICH = c("convergence", "contraction", "path"), LEVEL = 0.95, ...)
 }
 \arguments{
 \item{x}{An \code{accmeta_ib} object.}
 
-\item{WHICH}{Character vector, any of \code{"convergence"}, \code{"contraction"} and
-\code{"path"}. All by default.}
+\item{WHICH}{Character vector, any of \code{"convergence"}, \code{"contraction"},
+\code{"path"} and \code{"sroc"} (see \code{\link[=sroc]{sroc()}}). The first three by default.}
+
+\item{LEVEL}{Numeric in (0, 1), coverage of the \code{"sroc"} regions.}
 
 \item{...}{Ignored.}
 }

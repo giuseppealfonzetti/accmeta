@@ -19,6 +19,7 @@ LinkingTo:
     TMB
 Imports:
     graphics,
+    grDevices,
     statmod,
     stats,
     tinyplot (>= 0.8.0),
