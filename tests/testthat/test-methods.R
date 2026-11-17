@@ -62,7 +62,7 @@ test_that("vcov and confint give sandwich and Hessian Wald intervals", {
     ci <- confint(f)
     expect_equal(
       unname(ci[, 1]),
-      unname(par - stats::qnorm(0.975) * sqrt(diag(v)))
+      unname(par - stats::qnorm(0.975) * sqrt(diag(h)))
     )
     nat <- confint(f, SCALE = "natural")
     rho <- cov2cor(theta2list(f$THETA)$SIGMA)[2, 3]

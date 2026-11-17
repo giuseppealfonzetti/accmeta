@@ -31,7 +31,7 @@
   object,
   parm,
   level = 0.95,
-  TYPE = c("sandwich", "hessian"),
+  TYPE = c("hessian", "sandwich"),
   SCALE = c("working", "natural", "reporting"),
   ...
 )

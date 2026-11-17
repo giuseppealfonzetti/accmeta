@@ -234,7 +234,7 @@ confint.accmeta_ib <- function(
 #' @rdname coef.accmeta_fit
 #' @importFrom stats vcov
 #' @export
-vcov.accmeta_fit <- function(object, TYPE = c("sandwich", "hessian"), ...) {
+vcov.accmeta_fit <- function(object, TYPE = c("hessian", "sandwich"), ...) {
   fit_vcov(object, match.arg(TYPE), object$WORKPAR)
 }
 
@@ -246,7 +246,7 @@ confint.accmeta_fit <- function(
   object,
   parm,
   level = 0.95,
-  TYPE = c("sandwich", "hessian"),
+  TYPE = c("hessian", "sandwich"),
   SCALE = c("working", "natural", "reporting"),
   ...
 ) {
