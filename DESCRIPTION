@@ -1,5 +1,5 @@
 Package: accmeta
-Title: Meta-analysis of diagnostic accuracy
+Title: Meta-analysis of diagnostic accuracy studies
 Version: 0.0.0.9000
 Authors@R: 
     c(

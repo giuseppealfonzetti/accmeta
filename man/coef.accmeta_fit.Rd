@@ -25,7 +25,7 @@
 
 \method{print}{accmeta_ib}(x, ...)
 
-\method{vcov}{accmeta_fit}(object, TYPE = c("sandwich", "hessian"), ...)
+\method{vcov}{accmeta_fit}(object, TYPE = c("hessian", "sandwich"), ...)
 
 \method{confint}{accmeta_fit}(
   object,
