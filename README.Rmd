@@ -19,12 +19,9 @@ knitr::opts_chunk$set(
 [![Lifecycle: experimental](https://img.shields.io/badge/lifecycle-experimental-orange.svg)](https://lifecycle.r-lib.org/articles/stages.html#experimental)[![R-CMD-check](https://github.com/giuseppealfonzetti/accmeta/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/giuseppealfonzetti/accmeta/actions/workflows/R-CMD-check.yaml)
 <!-- badges: end -->
 
-Penalised estimation of meta-analysis models for diagnostic accuracy, in terms of sensitivity and specificity (bivariate model) or sensitivity, specificity and prevalence (trivariate model), combining cohort and case-control studies. Three estimators are available: a linear mixed model
+Meta-analysis models for diagnostic accuracy studies, in terms of sensitivity and specificity (bivariate model) or sensitivity, specificity and prevalence (trivariate model), combining cohort and case-control studies. Three estimators are available: a linear mixed model
 (LMM) using a within-study normal approximation, the
-generalized linear mixed model (GLMM), and an iterative bootstrap (IB) that corrects
-the bias of the LMM by simulating from the GLMM. All are fitted through `fit_meta_model()`, with the estimator's options set by `set_control()`. IB fits come with a
-covariance matrix and Wald or basic confidence intervals, built from a simulated
-Jacobian of the TGLMM score.
+generalized linear mixed model (GLMM), and an iterative bootstrap (IB). All are fitted through `fit_meta_model()`, with the estimator's options set by `set_control()`. 
 
 ## Installation
 
